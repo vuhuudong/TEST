@@ -5,6 +5,7 @@ import kong.unirest.json.JSONArray;
 import kong.unirest.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Day_tang_dai_nhat_sau_chuan_hoa_du_lieu {
     public static void main(String[] args) {
@@ -25,41 +26,27 @@ public class Day_tang_dai_nhat_sau_chuan_hoa_du_lieu {
 
         JSONArray values = data.getJSONArray("values");
 
+        // Chuẩn hóa dữ liệu: loại bỏ khoảng trắng và chuyển đổi sang số nguyên
         ArrayList<Integer> a = new ArrayList<>();
-        
         for (int i = 0; i < values.length(); i++) {
-            Object x = values.get(i);
-            if (x instanceof Number) {
-                a.add(((Number) x).intValue());
-            } else {
-                String s = x.toString().trim();
-                if (!s.isEmpty()) {
-                    a.add(Integer.parseInt(s));
-                }
-            }
+            a.add(Integer.parseInt(values.get(i).toString().trim()));
         }
 
+        // Tìm độ dài của dãy con tăng dài nhất bằng thuật toán nhị phân
         ArrayList<Integer> tails = new ArrayList<>();
         for (int x : a) {
-            int left = 0;
-            int right = tails.size();
+            int pos = Collections.binarySearch(tails, x);
 
-            while (left < right) {
-                int mid = (left + right) / 2;
-                if (tails.get(mid) < x) {
-                    left = mid + 1;
-                } else {
-                    right = mid;
-                }
+            if (pos < 0) {
+                pos = -(pos + 1); // vị trí chèn
             }
 
-            if (left == tails.size()) {
+            if (pos == tails.size()) {
                 tails.add(x);
             } else {
-                tails.set(left, x);
+                tails.set(pos, x);
             }
         }
-
         int answer = tails.size();
         System.out.println("Answer: " + answer);
 
