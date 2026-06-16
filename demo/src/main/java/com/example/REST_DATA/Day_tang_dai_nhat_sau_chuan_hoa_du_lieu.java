@@ -56,10 +56,10 @@ public class Day_tang_dai_nhat_sau_chuan_hoa_du_lieu {
         kq.put("requestId", requestId);
         kq.put("answer", answer);
 
-        HttpResponse<String> submit = Unirest.post(host + "/api/rest/data/submit")
+        HttpResponse<JsonNode> submit = Unirest.post(host + "/api/rest/data/submit")
                 .header("Content-Type", "application/json")
                 .body(kq.toString())
-                .asString();
+                .asJson();
 
         System.out.println("Submit Response: " + submit.getBody());
     }
